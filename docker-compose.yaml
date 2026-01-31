@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15-alpine
+    container_name: documents-database
+    environment:
+      POSTGRES_DB: documents
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: psw
+    ports:
+      - "5432:5432"
+    volumes:
+      - documents-database:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+volumes:
+  documents-database:
+    name: documents-database
+
+networks:
+  app-network:
+    name: app-network
+    driver: bridge
