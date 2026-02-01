@@ -1,0 +1,25 @@
+package com.jammyhubby.document_management.repository;
+
+import com.jammyhubby.document_management.entity.Document;
+import com.jammyhubby.document_management.exception.EntityNotFoundException;
+import java.util.Optional;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface DocumentRepository extends JpaRepository<Document, Long> {
+
+    @Query("SELECT d FROM Document d LEFT JOIN FETCH d.history WHERE d.id = :id")
+    Optional<Document> findByIdWithHistory(@Param("id") Long id);
+
+    default Document findByIdOrThrow(Long id) {
+        return this.findByIdWithHistory(id).orElseThrow(
+                () -> new EntityNotFoundException(
+                        String.format("Документ с ID = %d не найден", id)
+                )
+        );
+    }
+
+}

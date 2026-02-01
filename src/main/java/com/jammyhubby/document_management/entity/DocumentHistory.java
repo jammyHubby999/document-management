@@ -35,16 +35,16 @@ public class DocumentHistory {
     private String initiator;
 
     @Column(name = "date", nullable = false)
-    LocalDateTime date;
+    private LocalDateTime date;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "action", nullable = false)
-    Action action;
+    private Action action;
 
     @Column(name = "comment")
-    String comment;
+    private String comment;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "document_id", nullable = false)
-    Document document;
+    private Document document;
 }
