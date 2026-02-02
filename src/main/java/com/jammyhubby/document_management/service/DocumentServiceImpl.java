@@ -5,10 +5,10 @@ import com.jammyhubby.document_management.dto.DocumentResponse;
 import com.jammyhubby.document_management.entity.Document;
 import com.jammyhubby.document_management.repository.DocumentRepository;
 import com.jammyhubby.document_management.util.DocumentMapper;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -32,14 +32,15 @@ public class DocumentServiceImpl implements DocumentService {
     }
 
     @Override
-    public List<DocumentResponse> getByIds(List<Long> ids) {
+    public Page<DocumentResponse> getByIds(List<Long> ids, Pageable pageable) {
         List<Long> uniqueIds = ids.stream().distinct().toList();
-        List<Document> documents = new ArrayList<>();
-        for (Long id : uniqueIds) {
-            Optional<Document> document = documentRepository.findById(id);
-            document.ifPresent(documents::add);
-        }
-        return documentMapper.toDocumentDtoList(documents);
+        Page<Document> documents = documentRepository.findAllByIds(uniqueIds, pageable);
+        return documentMapper.toDocumentDtoPage(documents);
+    }
+
+    @Override
+    public Page<DocumentResponse> getAll(Pageable pageable) {
+        return null;
     }
 
 }

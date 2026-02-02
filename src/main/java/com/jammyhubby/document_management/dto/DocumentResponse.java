@@ -29,4 +29,22 @@ public class DocumentResponse {
     private LocalDateTime updatedAt;
 
     private List<DocumentHistoryDto> history;
+
+    public DocumentResponse(
+            Long id,
+            UUID number,
+            String author,
+            String name,
+            Status status,
+            LocalDateTime createdAt,
+            LocalDateTime updatedAt) {
+        this.id = id;
+        this.number = number;
+        this.author = author;
+        this.name = name;
+        this.status = status;
+        this.createdAt = createdAt;
+        this.updatedAt = updatedAt;
+    }
+
 }

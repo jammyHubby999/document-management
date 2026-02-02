@@ -9,6 +9,7 @@ import com.jammyhubby.document_management.entity.Status;
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
+import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Component;
 
 @Component
@@ -51,6 +52,18 @@ public class DocumentMapper {
 
     public List<DocumentResponse> toDocumentDtoList(List<Document> documents){
         return documents.stream().map(this::toDocumentDtoWithoutHistory).toList();
+    }
+
+    public Page<DocumentResponse> toDocumentDtoPage(Page<Document> documentPage){
+        return documentPage.map(document -> new DocumentResponse(
+                document.getId(),
+                document.getNumber(),
+                document.getAuthor(),
+                document.getName(),
+                document.getStatus(),
+                document.getCreatedAt(),
+                document.getUpdatedAt()
+        ));
     }
 
     public DocumentHistoryDto toDocumentHistoryDto(DocumentHistory documentHistory){
