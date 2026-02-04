@@ -2,8 +2,12 @@ package com.jammyhubby.document_management.controller;
 
 import com.jammyhubby.document_management.dto.CreateDocumentRequest;
 import com.jammyhubby.document_management.dto.DocumentResponse;
+import com.jammyhubby.document_management.dto.Statistic;
+import com.jammyhubby.document_management.dto.UpdateDocumentsRequest;
+import com.jammyhubby.document_management.entity.ProcessingResult;
 import com.jammyhubby.document_management.service.DocumentService;
 import java.util.List;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -42,5 +46,23 @@ public class DocumentController {
             @RequestBody List<Long> ids) {
         Pageable pageable = PageRequest.of(page, size, Sort.by(sort).ascending());
         return documentService.getByIds(ids, pageable);
+    }
+
+    @PostMapping("/submit")
+    public Map<Long, ProcessingResult> submit(@RequestBody UpdateDocumentsRequest request){
+        return documentService.trySubmit(request.getIds(), request.getInitiator());
+    }
+
+    @PostMapping("/approve")
+    public Map<Long, ProcessingResult> approve(@RequestBody UpdateDocumentsRequest request){
+        return documentService.tryApprove(request.getIds(), request.getInitiator());
+    }
+
+    @PostMapping("/{id}/concurrent-approve")
+    public Statistic concurrentApprove (
+            @PathVariable Long id,
+            @RequestParam(defaultValue = "2") int threads,
+            @RequestParam(defaultValue = "5") int attempts) throws InterruptedException {
+        return documentService.testConcurrentApprove(id, threads, attempts);
     }
 }

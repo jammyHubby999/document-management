@@ -14,12 +14,12 @@ CREATE TABLE history(
     initiator VARCHAR(100) NOT NULL,
     date TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     action VARCHAR(50) NOT NULL CHECK ( action IN ('SUBMIT', 'APPROVE') ),
-    comment VARCHAR(300) NOT NULL,
+    comment VARCHAR(300),
     document_id BIGINT NOT NULL,
     FOREIGN KEY (document_id) REFERENCES documents (id) ON DELETE CASCADE
 );
 
-CREATE TABLE register(
+CREATE TABLE registry(
     id BIGSERIAL PRIMARY KEY,
     approved_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
     document_id BIGINT NOT NULL UNIQUE,
