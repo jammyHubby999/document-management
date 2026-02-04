@@ -13,6 +13,7 @@ import jakarta.persistence.OptimisticLockException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -20,6 +21,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicLong;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.hibernate.exception.ConstraintViolationException;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -99,10 +102,8 @@ public class DocumentServiceImpl implements DocumentService {
 
     @Override
      public Statistic testConcurrentApprove(Long id, int threads, int attempts) {
-
         log.info("Starting concurrent test for document {}: {} threads, {} attempts per thread",
                  id, threads, attempts);
-
         ExecutorService executor = Executors.newFixedThreadPool(threads);
         CountDownLatch latch = new CountDownLatch(threads * attempts);
 
@@ -116,7 +117,11 @@ public class DocumentServiceImpl implements DocumentService {
                         documentOperationService.approveDocument(id, Thread.currentThread().getName());
                         successCount.incrementAndGet();
                         log.info("Thread {} attempt {} succeeded", Thread.currentThread().getName(), attempt);
-                    } catch (EntityNotFoundException | OptimisticLockException | IllegalStateException e) {
+                    } catch (ConstraintViolationException | DataIntegrityViolationException
+                             | EntityNotFoundException | OptimisticLockException | IllegalStateException e) {
+                        notSuccessCount.incrementAndGet();
+                        log.info("Thread {} attempt {} failed", Thread.currentThread().getName(), attempt);
+                    } catch (Exception e){
                         notSuccessCount.incrementAndGet();
                     } finally {
                         latch.countDown();
@@ -125,7 +130,7 @@ public class DocumentServiceImpl implements DocumentService {
             });
         }
         try {
-            latch.await(60, TimeUnit.SECONDS);
+            latch.await(10, TimeUnit.SECONDS);
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
             log.error("Concurrent test interrupted", e);
@@ -140,7 +145,10 @@ public class DocumentServiceImpl implements DocumentService {
                 Thread.currentThread().interrupt();
             }
         }
-        Status finalStatus = documentRepository.findById(id).orElseThrow().getStatus();
+        Status finalStatus = null;
+        Optional<Document> document = documentRepository.findById(id);
+        if (document.isPresent())
+            finalStatus = document.get().getStatus();
         return new Statistic(successCount.get(), notSuccessCount.get(), finalStatus);
      }
 
