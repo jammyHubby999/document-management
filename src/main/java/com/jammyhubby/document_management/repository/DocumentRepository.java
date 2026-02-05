@@ -28,4 +28,6 @@ public interface DocumentRepository extends JpaRepository<Document, Long> {
     @Query("SELECT d FROM Document d WHERE d.id IN :ids")
     Page<Document> findAllByIds(@Param("ids") List<Long> ids, Pageable pageable);
 
+    @Query(value = "SELECT * FROM documents d WHERE d.status = :status LIMIT :batchSize", nativeQuery = true)
+    List<Document> findAllByStatus(@Param("status") String status, @Param("batchSize") int batchSize);
 }

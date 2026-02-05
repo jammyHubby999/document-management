@@ -19,10 +19,11 @@ public class DocumentGeneratorService implements CommandLineRunner {
 
     @Override
     public void run(String... args) throws Exception {
-        log.info("Starting document generator...");
-        log.info("Target: {} documents", generatorConfig.getDocumentsCount());
+        long startTime = System.currentTimeMillis();
+        log.info("Начало генерации: {} документ(-ов, -а)", generatorConfig.getDocumentsCount());
         generateDocuments();
-        log.info("Document generation completed successfully!");
+        long totalTime = System.currentTimeMillis() - startTime;
+        log.info("Генерация завершена! Время {} мс", totalTime);
         System.exit(0);
     }
 
@@ -39,12 +40,12 @@ public class DocumentGeneratorService implements CommandLineRunner {
                         Void.class
                 );
                 if (response.getStatusCode().is2xxSuccessful()) {
-                    log.info("Generated {} documents", i + 1);
+                    log.info("Сгенерировано {} документ(-ов, -а)", i + 1);
                 } else {
-                    log.warn("Failed to create document {}: {}", i + 1, response.getStatusCode());
+                    log.warn("Не удалось сгенерировать документ {}: {}", i + 1, response.getStatusCode());
                 }
             } catch (Exception e) {
-                log.error("Error creating document {}: {}", i + 1, e.getMessage());
+                log.error("Ошибка генерации документов : {}", e.getMessage());
             }
 
         }

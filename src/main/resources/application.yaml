@@ -6,7 +6,6 @@ spring:
     username: user
     password: psw
     driver-class-name: org.postgresql.Driver
-
   jpa:
     hibernate:
       ddl-auto: none
@@ -17,3 +16,10 @@ spring:
         format_sql: true
 server:
   port: 8080
+
+document:
+  batch: 10
+  submit:
+    worker:
+      rate: 5000
+      delay: 6000

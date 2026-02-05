@@ -24,10 +24,9 @@ public class DocumentOperationService {
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void submitDocument(Long id, String initiator){
         Document document = documentRepository.findById(id).orElseThrow(
-                () -> new EntityNotFoundException("Document with id = " + id + " is not found"));
-
+                () -> new EntityNotFoundException("Документ с id = " + id + " не найден"));
         if (document.getStatus() != Status.DRAFT) {
-            throw new IllegalStateException("Document with id = " + id + " is not in DRAFT status");
+            throw new IllegalStateException("Документ с id = " + id + " не в статусе DRAFT");
         }
         document.setStatus(Status.SUBMITTED);
         DocumentHistory history = DocumentHistory.builder()
@@ -44,10 +43,9 @@ public class DocumentOperationService {
     @Transactional(propagation = Propagation.REQUIRES_NEW)
     public void approveDocument(Long id, String initiator) {
         Document document = documentRepository.findById(id).orElseThrow(
-                () -> new EntityNotFoundException("Document with id = " + id + " is not found"));
-
+                () -> new EntityNotFoundException("Документ с id = " + id + " не найден"));
         if (document.getStatus() != Status.SUBMITTED) {
-            throw new IllegalStateException("Document with id = " + id + " is not in SUBMITTED status");
+            throw new IllegalStateException("Документ с id = " + id + " не в статусе SUBMITTED");
         }
         document.setStatus(Status.APPROVED);
         DocumentHistory history = DocumentHistory.builder()
