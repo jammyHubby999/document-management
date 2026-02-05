@@ -9,7 +9,7 @@
 		<relativePath/>
 	</parent>
 	<groupId>com.jammyhubby</groupId>
-	<artifactId>document_management</artifactId>
+	<artifactId>document-management</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name>document_management</name>
 	<description>Document management service</description>
