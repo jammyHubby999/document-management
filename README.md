@@ -34,7 +34,27 @@ mvn clean install
 ```bash
 mvn spring-boot:run
 ```
-### 5. После создания документов утилита завершит работу
+### 5. После создания документов утилита завершит работу. В логах будут сообщения:
+```text
+2026-02-06T22:37:17.720+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.DocumentGeneratorApplication       : Started DocumentGeneratorApplication in 1.02 seconds (process running for 1.298)
+2026-02-06T22:37:17.723+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Нужно сгенерировать: 15 документ(-ов, -а)
+2026-02-06T22:37:18.059+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 1 документ(-ов, -а)
+2026-02-06T22:37:18.071+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 2 документ(-ов, -а)
+2026-02-06T22:37:18.079+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 3 документ(-ов, -а)
+2026-02-06T22:37:18.087+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 4 документ(-ов, -а)
+2026-02-06T22:37:18.103+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 5 документ(-ов, -а)
+2026-02-06T22:37:18.113+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 6 документ(-ов, -а)
+2026-02-06T22:37:18.122+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 7 документ(-ов, -а)
+2026-02-06T22:37:18.132+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 8 документ(-ов, -а)
+2026-02-06T22:37:18.141+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 9 документ(-ов, -а)
+2026-02-06T22:37:18.151+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 10 документ(-ов, -а)
+2026-02-06T22:37:18.161+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 11 документ(-ов, -а)
+2026-02-06T22:37:18.170+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 12 документ(-ов, -а)
+2026-02-06T22:37:18.181+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 13 документ(-ов, -а)
+2026-02-06T22:37:18.189+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 14 документ(-ов, -а)
+2026-02-06T22:37:18.198+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Сгенерировано 15 документ(-ов, -а)
+2026-02-06T22:37:18.199+03:00  INFO 13316 --- [document-generator] [           main] c.j.d.service.DocumentGeneratorService   : Генерация завершена! Время 476 мс
+```
 
 ### 6. Настройка количества документов
 ```text
