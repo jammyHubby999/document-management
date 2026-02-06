@@ -240,10 +240,4 @@ class DocumentServiceImplTest {
         Assertions.assertThat(results).containsEntry(3L, ProcessingResult.NOT_FOUND);
         Assertions.assertThat(results).containsEntry(4L, ProcessingResult.CONFLICT);
     }
-
-    @Test
-    @DisplayName("Откат approve при ошибке записи в реестр - проверка атомарности")
-    void approveDocument_registryError_shouldRollback() {
-
-    }
 }
