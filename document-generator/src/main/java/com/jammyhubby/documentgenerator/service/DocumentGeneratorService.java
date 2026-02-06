@@ -20,7 +20,7 @@ public class DocumentGeneratorService implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         long startTime = System.currentTimeMillis();
-        log.info("Начало генерации: {} документ(-ов, -а)", generatorConfig.getDocumentsCount());
+        log.info("Нужно сгенерировать: {} документ(-ов, -а)", generatorConfig.getDocumentsCount());
         generateDocuments();
         long totalTime = System.currentTimeMillis() - startTime;
         log.info("Генерация завершена! Время {} мс", totalTime);

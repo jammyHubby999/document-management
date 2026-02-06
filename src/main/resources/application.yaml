@@ -21,5 +21,7 @@ document:
   batch: 10
   submit:
     worker:
-      rate: 5000
-      delay: 6000
+      rate: 1200000 # every 20 minutes
+  approve:
+    worker:
+      rate: 1800000 # every 30 minutes

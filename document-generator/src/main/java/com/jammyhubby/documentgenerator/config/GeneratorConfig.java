@@ -10,5 +10,4 @@ import org.springframework.context.annotation.Configuration;
 public class GeneratorConfig {
     private int documentsCount = 10;
     private String apiUrl = "http://localhost:8080";
-    //private int delayMs = 10; // Пауза между запросами в миллисекундах
 }
