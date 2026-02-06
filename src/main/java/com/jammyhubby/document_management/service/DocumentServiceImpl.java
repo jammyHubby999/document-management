@@ -3,6 +3,7 @@ package com.jammyhubby.document_management.service;
 import com.jammyhubby.document_management.dto.CreateDocumentRequest;
 import com.jammyhubby.document_management.dto.DocumentFilterPageRequest;
 import com.jammyhubby.document_management.dto.DocumentResponse;
+import com.jammyhubby.document_management.dto.DocumentSortPageRequest;
 import com.jammyhubby.document_management.dto.Statistic;
 import com.jammyhubby.document_management.entity.Document;
 import com.jammyhubby.document_management.entity.ProcessingResult;
@@ -55,9 +56,10 @@ public class DocumentServiceImpl implements DocumentService {
     }
 
     @Override
-    public Page<DocumentResponse> getByIds(List<Long> ids, Pageable pageable) {
+    public Page<DocumentResponse> getByIds(List<Long> ids, DocumentSortPageRequest request) {
         validateIds(ids);
         List<Long> uniqueIds = ids.stream().distinct().toList();
+        Pageable pageable = request.toPageable();
         Page<Document> documents = documentRepository.findAllByIds(uniqueIds, pageable);
         return documentMapper.toDocumentDtoPage(documents);
     }
