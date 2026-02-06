@@ -22,7 +22,7 @@ public class ScheduledTaskService {
 
     private final DocumentOperationService documentOperationService;
 
-    @Scheduled(fixedRateString = "${document.submit.worker.rate:180000}")
+    //@Scheduled(fixedRateString = "${document.submit.worker.rate:180000}")
     private void submitWorker(){
         long startTime = System.currentTimeMillis();
         List<Document> documents = documentRepository.findAllByStatus(Status.DRAFT.toString(), batchSize);
@@ -45,7 +45,7 @@ public class ScheduledTaskService {
 
     }
 
-    @Scheduled(fixedDelayString = "${document.submit.worker.delay}")
+    //@Scheduled(fixedDelayString = "${document.submit.worker.delay}")
     private void approveWorker(){
         long startTime = System.currentTimeMillis();
         List<Document> documents = documentRepository.findAllByStatus(Status.SUBMITTED.toString(), batchSize);

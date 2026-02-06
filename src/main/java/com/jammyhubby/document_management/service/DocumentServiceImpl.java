@@ -1,6 +1,7 @@
 package com.jammyhubby.document_management.service;
 
 import com.jammyhubby.document_management.dto.CreateDocumentRequest;
+import com.jammyhubby.document_management.dto.DocumentFilterPageRequest;
 import com.jammyhubby.document_management.dto.DocumentResponse;
 import com.jammyhubby.document_management.dto.Statistic;
 import com.jammyhubby.document_management.entity.Document;
@@ -9,7 +10,9 @@ import com.jammyhubby.document_management.entity.Status;
 import com.jammyhubby.document_management.exception.EntityNotFoundException;
 import com.jammyhubby.document_management.repository.DocumentRepository;
 import com.jammyhubby.document_management.util.DocumentMapper;
+import com.jammyhubby.document_management.util.DocumentSpecification;
 import jakarta.persistence.OptimisticLockException;
+import jakarta.validation.ValidationException;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +28,7 @@ import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.domain.Specification;
 import org.springframework.stereotype.Service;
 
 @Slf4j
@@ -35,6 +39,7 @@ public class DocumentServiceImpl implements DocumentService {
     private final DocumentMapper documentMapper;
     private final DocumentRepository documentRepository;
     private final DocumentOperationService documentOperationService;
+    private final DocumentSpecification documentSpecification;
 
     @Override
     public DocumentResponse create(CreateDocumentRequest request) {
@@ -58,8 +63,13 @@ public class DocumentServiceImpl implements DocumentService {
     }
 
     @Override
-    public Page<DocumentResponse> getAll(Pageable pageable) {
-        return null;
+    public Page<DocumentResponse> getAll(DocumentFilterPageRequest request) {
+        if (!request.isValidDateRange()) {
+            throw new ValidationException("Дата 'createdDateFrom' не может быть позже 'createdDateTo'");
+        }
+        Specification<Document> spec = documentSpecification.buildSpecification(request);
+        Page<Document> documents = documentRepository.findAll(spec, request.toPageable());
+        return documentMapper.toDocumentDtoPage(documents);
     }
 
     @Override
@@ -101,7 +111,7 @@ public class DocumentServiceImpl implements DocumentService {
     }
 
     @Override
-     public Statistic testConcurrentApprove(Long id, int threads, int attempts) {
+    public Statistic testConcurrentApprove(Long id, int threads, int attempts) {
         log.info("Starting concurrent test for document {}: {} threads, {} attempts per thread",
                  id, threads, attempts);
         ExecutorService executor = Executors.newFixedThreadPool(threads);
