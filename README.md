@@ -79,5 +79,7 @@ localhost:8080/document/{id}/concurrent-approve - запускает неско�
 
 ## Фоновые процессы в сервисе
 ```text
-В классе ScheduledTaskService методы submitWorker() и approveWorker().
+В классе ScheduledTaskService методы submitWorker() и approveWorker(). SUBMIT-worker проверяет БД каждые 20 минут и отправляет документы со статусом DRAFT на
+согласование пачками по batchSize. APPROVE-worker проверяет БД каждые 30 минут и отправляет документы со статусом SUBMITTED на утверждение пачками по batchSize. 
+Параметры document.batch, document.submit.worker.rate, document.approve.worker.rate в application.yaml
 ```
